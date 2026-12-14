@@ -1,0 +1,54 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Meine Notizen{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'hallo/tailwind.css' %}">
+</head>
+<body class="bg-white text-gray-800">
+<nav class="bg-white shadow px-5 py-3 ">
+    <div class=" flex gap-4  max-w-350 justify-end-safe">
+        <a href="{% url 'startseite' %}" class="hover:text-purple-700">Notizen</a>
+        <a href="{% url 'about' %}" class="hover:text-purple-700">Über mich</a>
+        {# Pages from the admin; "menue_seiten" comes from hallo/context_processors.py #}
+        {% for seite in menue_seiten %}
+        {% if seite.menue_kinder %}
+        {# Dropdown: "group" marks the wrapper; the list is hidden and shown on #}
+        {# hover (group-hover) or when a link inside has keyboard focus (focus-within) #}
+        <div class="relative group">
+            <a href="{{ seite.get_absolute_url }}" class="hover:text-purple-700">{{ seite.titel }} ▾</a>
+            <div class="absolute left-0 top-full z-10 hidden pt-2 group-hover:block group-focus-within:block">
+                <ul class="min-w-48 rounded-lg bg-white py-2 shadow-lg ring-1 ring-gray-200">
+                    {% for kind in seite.menue_kinder %}
+                    <li>
+                        <a href="{{ kind.get_absolute_url }}"
+                           class="block px-4 py-2 hover:bg-purple-50 hover:text-purple-700">{{ kind.titel }}</a>
+                    </li>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+        {% else %}
+        <a href="{{ seite.get_absolute_url }}" class="hover:text-purple-700">{{ seite.titel }}</a>
+        {% endif %}
+        {% endfor %}
+        <a href="{% url 'kontakt' %}" class="hover:text-purple-700">Kontakt</a>
+    </div>
+</nav>
+<main class="max-w-4xl mx-auto px-5 py-10">
+    {# One-time messages from views (messages.success etc.); shown once, then removed #}
+    {% for message in messages %}
+    <div class="mb-6 rounded-lg bg-green-100 p-4 text-green-800">{{ message }}</div>
+    {% endfor %}
+
+    {% block content %}{% endblock %}
+</main>
+<footer>
+    <p class="text-center text-gray-500 mt-8">
+        &copy; Alle Rechte vorbehalten. {% now "Y" %} - Powered by Django
+    </p>
+</footer>
+</body>
+</html>

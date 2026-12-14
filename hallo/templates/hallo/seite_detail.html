@@ -1,0 +1,46 @@
+{% extends "hallo/base.html" %}
+{# One template for all admin pages; "seite", "hauptseite" and "unterseiten" come from views.seite_detail #}
+
+{% block title %}{{ seite.titel }}{% endblock %}
+
+{% block content %}
+{% if seite.eltern %}
+{# Breadcrumbs on subpages: Start › parent page › current page #}
+{% include "hallo/_breadcrumbs.html" with eltern_titel=seite.eltern.titel eltern_url=seite.eltern.get_absolute_url aktuell=seite.titel %}
+{% endif %}
+
+{# Two columns (sidebar + text) on wider screens, stacked on phones #}
+<div class="{% if unterseiten %}md:flex md:gap-8{% endif %}">
+
+    {% if unterseiten %}
+    {# Section submenu: parent page first, then its subpages; current page highlighted #}
+    <aside class="mb-6 md:mb-0 md:w-56 md:shrink-0">
+        <nav class="rounded-xl bg-gray-50 p-4">
+            <a href="{{ hauptseite.get_absolute_url }}"
+               class="block rounded px-3 py-2 font-semibold {% if hauptseite.pk == seite.pk %}bg-purple-100 text-purple-800{% else %}hover:text-purple-700{% endif %}">
+                {{ hauptseite.titel }}
+            </a>
+            <ul class="mt-1">
+                {% for unterseite in unterseiten %}
+                <li>
+                    <a href="{{ unterseite.get_absolute_url }}"
+                       class="block rounded px-3 py-2 pl-6 {% if unterseite.pk == seite.pk %}bg-purple-100 text-purple-800 font-semibold{% else %}hover:text-purple-700{% endif %}">
+                        › {{ unterseite.titel }}
+                    </a>
+                </li>
+                {% endfor %}
+            </ul>
+        </nav>
+    </aside>
+    {% endif %}
+
+    <article class="flex-1 bg-white rounded-xl shadow p-6">
+        <h1 class="text-3xl font-bold text-purple-700 mb-4">{{ seite.titel }}</h1>
+        {% if seite.bild %}
+        <img src="{{ seite.bild.url }}" alt="{{ seite.titel }}" class="w-full rounded-lg mb-4">
+        {% endif %}
+        {# HTML from the editor; already cleaned when saved, so |safe is OK #}
+        <div class="rte-inhalt">{{ seite.text|safe }}</div>
+    </article>
+</div>
+{% endblock %}

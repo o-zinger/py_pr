@@ -1,0 +1,10 @@
+{
+  "scripts": {
+    "build": "tailwindcss -i hallo/static/hallo/src/input.css -o hallo/static/hallo/tailwind.css --minify",
+    "dev": "tailwindcss -i hallo/static/hallo/src/input.css -o hallo/static/hallo/tailwind.css --watch"
+  },
+  "dependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}

@@ -1,0 +1,17 @@
+{% extends "hallo/base.html" %}
+
+{% block title %}{{ ueber_mich.titel|default:"Über mich" }}{% endblock %}
+
+{% block content %}
+<div class="bg-white rounded-xl shadow p-6">
+    <h1 class="text-3xl font-bold text-purple-700 mb-4">{{ ueber_mich.titel|default:"Über mich" }}</h1>
+    {% if ueber_mich %}
+    {% if ueber_mich.bild %}
+    <img src="{{ ueber_mich.bild.url }}" alt="{{ ueber_mich.titel }}" class="w-full rounded-lg mb-4">
+    {% endif %}
+    <div class="rte-inhalt mb-4">{{ ueber_mich.text|safe }}</div>
+    {% else %}
+    <p class="mb-4 text-gray-500">Noch kein Text vorhanden.</p>
+    {% endif %}
+</div>
+{% endblock %}

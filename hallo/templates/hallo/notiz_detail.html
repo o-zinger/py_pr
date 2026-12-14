@@ -1,0 +1,17 @@
+{% extends "hallo/base.html" %}
+
+{% block title %}{{ notiz.titel }}{% endblock %}
+
+{% block content %}
+{# Breadcrumbs: Start (= list of all notes) › current note #}
+{% include "hallo/_breadcrumbs.html" with aktuell=notiz.titel %}
+
+<article class="bg-white rounded-xl shadow p-6">
+    <h1 class="text-3xl font-bold mb-4">{{ notiz.titel }}</h1>
+    {% if notiz.bild %}
+    <img src="{{ notiz.bild.url }}" alt="{{ notiz.titel }}" class="w-full rounded-lg mb-4">
+    {% endif %}
+    <div class="rte-inhalt mb-4">{{ notiz.text|safe }}</div>
+    <small class="text-gray-500">{{ notiz.erstellt|date:"d.m.Y H:i" }}</small>
+</article>
+{% endblock %}

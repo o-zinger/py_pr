@@ -1,0 +1,23 @@
+{% extends "hallo/base.html" %}
+{# Error page for unknown URLs; "notfound" comes from views.notfound #}
+
+{% block title %}{{ notfound.titel|default:"Seite nicht gefunden" }}{% endblock %}
+
+{% block content %}
+<div class="text-center py-10">
+    <p class="text-7xl font-bold text-purple-700 mb-4">404</p>
+    <h1 class="text-3xl font-bold mb-6">{{ notfound.titel|default:"Seite nicht gefunden" }}</h1>
+
+    {% if notfound.text %}
+    {# HTML from the editor; already cleaned when saved #}
+    <div class="rte-inhalt mb-8">{{ notfound.text|safe }}</div>
+    {% else %}
+    <p class="mb-8 text-gray-500">Die gesuchte Seite gibt es leider nicht.</p>
+    {% endif %}
+
+    <a href="{% url 'startseite' %}"
+       class="inline-block rounded-lg bg-purple-700 px-5 py-2 font-semibold text-white hover:bg-purple-800">
+        Zur Startseite
+    </a>
+</div>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "hallo/base.html" %}
+{# Page with the contact form; the "form" variable comes from views.kontakt #}
+
+{% block title %}Kontakt{% endblock %}
+
+{% block content %}
+<div class="bg-white rounded-xl shadow p-6">
+    <h1 class="text-3xl font-bold text-purple-700 mb-6">Kontakt</h1>
+
+    {# method="post": data is sent in the request body; no action = send to the same URL #}
+    <form method="post" novalidate>
+        {# Required for every POST form: protects against forged requests #}
+        {% csrf_token %}
+
+        {# Errors not tied to one field #}
+        {% if form.non_field_errors %}
+        <div class="mb-4 rounded-lg bg-red-50 p-3 text-red-700">{{ form.non_field_errors }}</div>
+        {% endif %}
+
+        {# Loop over all fields defined in KontaktForm (name, email, nachricht) #}
+        {% for field in form %}
+        <div class="mb-4">
+            {# Label linked to its input via the field id #}
+            <label for="{{ field.id_for_label }}" class="block font-semibold mb-1">{{ field.label }}</label>
+
+            {# Renders the HTML input with the widget classes from forms.py #}
+            {{ field }}
+
+            {# Validation errors for this field, e.g. "This field is required." #}
+            {% for error in field.errors %}
+            <p class="mt-1 text-sm text-red-600">{{ error }}</p>
+            {% endfor %}
+        </div>
+        {% endfor %}
+
+        <button type="submit"
+                class="rounded-lg bg-purple-700 px-5 py-2 font-semibold text-white hover:bg-purple-800">
+            Senden
+        </button>
+    </form>
+</div>
+{% endblock %}

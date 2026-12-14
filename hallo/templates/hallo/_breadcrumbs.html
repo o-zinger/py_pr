@@ -1,0 +1,20 @@
+{% comment %}
+Reusable breadcrumb bar: Start › [parent] › current page.
+Included with {% include "hallo/_breadcrumbs.html" with ... %} and these variables:
+  aktuell      – title of the current page (shown as text, not a link)
+  eltern_titel – optional title of a middle level
+  eltern_url   – optional link of that middle level
+The leading "_" in the file name marks it as a partial, not a full page.
+{% endcomment %}
+<nav aria-label="Breadcrumb" class="mb-6 text-sm text-gray-500">
+    <ol class="flex flex-wrap items-center gap-2">
+        <li><a href="{% url 'startseite' %}" class="hover:text-purple-700">Start</a></li>
+        {% if eltern_titel %}
+        <li aria-hidden="true">›</li>
+        <li><a href="{{ eltern_url }}" class="hover:text-purple-700">{{ eltern_titel }}</a></li>
+        {% endif %}
+        <li aria-hidden="true">›</li>
+        {# aria-current tells screen readers this is the page being viewed #}
+        <li aria-current="page" class="font-semibold text-gray-800">{{ aktuell }}</li>
+    </ol>
+</nav>
