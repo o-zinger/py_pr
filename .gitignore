@@ -8,3 +8,4 @@ django-notizen.*
 __pycache__/
 *.pyc
 .DS_Store
+README.ru.md
