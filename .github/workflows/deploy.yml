@@ -1,0 +1,52 @@
+# Deploys the Django app to the server via rsync over SSH on every push to main.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:        # manual start button in the GitHub UI
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      # Load the private SSH key from secrets and trust the server's host key
+      - name: Set up SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H "${{ secrets.SSH_HOST }}" >> ~/.ssh/known_hosts
+
+      - name: Upload code with rsync
+        run: |
+          rsync -avz --delete \
+            --exclude '.git/' \
+            --exclude '.github/' \
+            --exclude '.venv/' \
+            --exclude '.ddev/' \
+            --exclude '.idea/' \
+            --exclude 'node_modules/' \
+            --exclude '__pycache__/' \
+            --exclude '*.pyc' \
+            --exclude 'db.sqlite3' \
+            --exclude 'db-dump-*' \
+            --exclude 'media/' \
+            --exclude '.env' \
+            ./ "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:${{ secrets.DEPLOY_PATH }}/"
+
+      # Install dependencies, apply migrations, collect static files, restart the app server
+      - name: Install, migrate, restart
+        run: |
+          ssh "${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}" "
+            cd ${{ secrets.DEPLOY_PATH }} &&
+            python3 -m venv .venv &&
+            .venv/bin/pip install -r requirements.txt &&
+            .venv/bin/python manage.py migrate --noinput &&
+            .venv/bin/python manage.py collectstatic --noinput &&
+            sudo systemctl restart gunicorn
+          "

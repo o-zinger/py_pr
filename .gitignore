@@ -1,6 +1,7 @@
 .venv/
 node_modules/
 db.sqlite3
+db-dump-*.sql*
 media/
 .idea/
 django-notizen.*
@@ -9,3 +10,4 @@ __pycache__/
 *.pyc
 .DS_Store
 README.ru.md
+django_guide_code_tables.pdf
