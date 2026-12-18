@@ -1,7 +1,11 @@
 asgiref==3.13.0
+dj-database-url==3.2.0
 Django==6.1.4
 django-js-asset==6.0a1
 django-prose-editor[sanitize]==0.32.0
+gunicorn==27.0.1
 nh3==0.3.8
 pillow==13.0.0
+psycopg[binary]==3.3.10
 sqlparse==0.6.1
+whitenoise==6.12.0

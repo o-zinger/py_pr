@@ -11,3 +11,5 @@ __pycache__/
 .DS_Store
 README.ru.md
 django_guide_code_tables.pdf
+staticfiles/
+
